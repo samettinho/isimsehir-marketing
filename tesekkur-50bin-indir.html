@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>50.000 Teşekkür — İndir</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#0e0f13;color:#fff;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.4;-webkit-text-size-adjust:100%}
+    header{padding:28px 20px 12px;text-align:center}
+    header h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px}
+    header p{margin:0;font-size:15px;opacity:.7}
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 16px 8px}
+    nav a{color:#c8f000;text-decoration:none;font-size:15px;padding:10px 14px;border:1.5px solid #c8f000;border-radius:999px}
+    main{padding:8px 16px 48px;max-width:1100px;margin:0 auto}
+    section{padding-top:28px}
+    section h2{font-size:22px;margin:0 0 4px}
+    .count{font-size:14px;font-weight:600;color:#0e0f13;background:#c8f000;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
+    .note{margin:0 0 12px;font-size:14px;opacity:.6}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .item{background:#17181f;border:1px solid #262833;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .item video,.item img{display:block;width:100%;height:auto;background:#000;max-height:70vh;object-fit:contain}
+    .meta{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .meta h3{margin:0;font-size:17px;font-weight:600}
+    .cap{margin:0;white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.45;background:#0e0f13;border:1px solid #262833;border-radius:10px;padding:10px 12px;opacity:.85;word-break:break-word}
+    .btn{display:block;text-align:center;text-decoration:none;font-size:20px;font-weight:800;color:#101007;background:#c8f000;
+      border-radius:14px;padding:16px 12px;min-height:56px;margin-top:auto;border:0;cursor:pointer;font-family:inherit}
+    .btn:active{opacity:.8}
+    .btn.alt{background:transparent;color:#c8f000;border:1.5px solid #c8f000;font-size:17px;padding:12px;min-height:48px;margin-top:0}
+    .slides{display:flex;flex-wrap:wrap;gap:8px}
+    .slides .btn{flex:1 1 30%;font-size:16px;padding:12px 8px;min-height:48px;margin-top:0}
+    .capbox{max-width:640px;margin:0 0 16px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>50.000 Teşekkür — İndir</h1>
+    <p>Dosyayı telefona kaydetmek için İndir&apos;e dokun. Açıklamayı Kopyala ile al.</p>
+  </header>
+  <nav>
+    <a href="#reels">Reels</a>
+    <a href="#hikaye-video">Hikâye videoları</a>
+    <a href="#gonderiler">Gönderiler</a>
+    <a href="#carousel">Kaydırmalı</a>
+    <a href="#hikayeler">Hikâyeler</a>
+  </nav>
+  <main>
+    <section id="reels"><h2>Reels <span class="count"></span></h2><div class="grid" data-grid="reels"></div></section>
+    <section id="hikaye-video"><h2>Hikâye videoları <span class="count"></span></h2><div class="grid" data-grid="storyVideo"></div></section>
+    <section id="gonderiler"><h2>Gönderiler <span class="count"></span></h2><p class="note">1080 × 1350</p><div class="grid" data-grid="post"></div></section>
+    <section id="carousel"><h2>Kaydırmalı gönderi <span class="count"></span></h2><p class="note">1080 × 1350 · 7 slayt, sırayla yükle</p>
+      <div class="capbox item"><div class="meta"><h3>Kaydırmalı gönderi açıklaması</h3><pre class="cap" id="carousel-cap"></pre><div class="slides" id="carousel-dl"></div><button class="btn alt" type="button" id="carousel-copy">Açıklamayı kopyala</button></div></div>
+      <div class="grid" data-grid="carousel"></div></section>
+    <section id="hikayeler"><h2>Hikâyeler <span class="count"></span></h2><p class="note">1080 × 1920 · üst 250 / alt 340 px güvenli alan</p><div class="grid" data-grid="story"></div></section>
+  </main>
+  <script>
+  // Yeni dosya eklemek için ilgili diziye tek satır ekle: [dosya, başlık, açıklama/not]
+  var B = 'media/50bin/';
+  var D = {
+    reels: [
+      ['reels/R1-ana-tesekkur-50bin.mp4', 'R1 Ana teşekkür'],
+      ['reels/R2-2026-da-birlikte.mp4', 'R2 2026\'da birlikte'],
+      ['reels/R3-harf-makarasi-dongu.mp4', 'R3 Harf makarası döngü']
+    ],
+    storyVideo: [
+      ['story-video/S1-kilit-ekrani-bildirim.mp4', 'S1 Kilit ekranı bildirim'],
+      ['story-video/S1-kilit-ekrani-bildirim-seslendirmeli.mp4', 'S1 Kilit ekranı bildirim (seslendirmeli)'],
+      ['story-video/S2-tesekkur-bileti.mp4', 'S2 Teşekkür bileti']
+    ],
+    post: [
+      ['post/01-sampiyon.png', '01 Şampiyon kartı',
+        "50.000 kullanıcı olduk ve bu turun şampiyonu sizsiniz. 🏆\nBu kartın sahibi hepimiz: odaya girenlere, düello atanlara, her gün Wordle çözenlere teşekkürler. Yeni yılda da masadayız.\nBu karta kimi yazardın? Yorumlara etiketle.\n\nİsim Şehir Online ücretsiz, link profilde 🔗\n\n#isimşehir #isimsehir #teşekkürler #50bin #kelimeoyunu #mobiloyun #arkadaşlarlaoyna #yeniyıl"],
+      ['post/02-wordle.png', '02 Wordle',
+        "Bu Wordle'ın cevabı bizden: SAĞ OL. 💚\n50.000 kullanıcıya teşekkürler. Sıra sende: bugünkü Wordle'ı kaç tahminde buldun?\n\nİsim Şehir Online ücretsiz, link profilde 🔗\n\n#isimşehir #isimsehir #wordle #günlükbulmaca #kelimeoyunu #teşekkürler #50bin #mobiloyun"],
+      ['post/03-kilit-ekrani.png', '03 Kilit ekranı',
+        "Telefonuna düşen en güzel bildirim bu olsun: 50.000 kullanıcıya teşekkürler. 🎉\nYeni yılda da masadayız. Odalar açık, sıra sende. Bu bildirimi bir arkadaşına gönder, 2027'ye birlikte girelim.\n\nİsim Şehir Online ücretsiz, link profilde 🔗\n\n#isimşehir #isimsehir #teşekkürler #50bin #yeniyıl #kelimeoyunu #mobiloyun #gününtürü"],
+      ['post/04-t-harfi.png', '04 T harfi',
+        "Bu turun harfi T. T, teşekkürün T'si. 💜\nİsim: Tülin, Şehir: Trabzon, Hayvan: Tavşan, Bitki: Tarçın, Eşya: Tencere. Sen bu turda nasıl cevap verirdin? Cevaplarını yorumlara yaz.\n50.000 kullanıcıya teşekkürler.\n\nİsim Şehir Online ücretsiz, link profilde 🔗\n\n#isimşehir #isimsehir #isimşehirhayvanbitki #kelimeoyunu #teşekkürler #50bin #mobiloyun #harfoyunu"]
+    ],
+    carousel: [
+      ['carousel/01.png', 'Slayt 1'], ['carousel/02.png', 'Slayt 2'], ['carousel/03.png', 'Slayt 3'],
+      ['carousel/04.png', 'Slayt 4'], ['carousel/05.png', 'Slayt 5'], ['carousel/06.png', 'Slayt 6'],
+      ['carousel/07.png', 'Slayt 7']
+    ],
+    story: [
+      ['story/01-bilet.png', '01 Teşekkür bileti', 'Çıkartma: zorunlu değil. İstersen en alta (y 1480–1580) "Bağlantı" çıkartması ile mağaza linki.'],
+      ['story/02-harf-makarasi.png', '02 Harf makarası', 'Çıkartma önerisi: Emoji kaydırıcı 🔥 ("Bu kutlama nasıl?"). Boş alan: y 1280–1480, ortada.'],
+      ['story/03-baglanti.png', '03 Bağlantı son grup', 'Çıkartma önerisi: Soru kutusu ("Bağlantı\'da en çok hangi grupta takıldın?"). Küçük koy: sağ üst (y 250–340) ya da alt şerit üstü (y 1400–1470).'],
+      ['story/04-2026-birlikte.png', '04 2026\'da birlikte', 'Çıkartma: ANKET, x 120–960, y 1230–1560 bölgesine ortala. Soru: "En çok hangisini oynadın?" Seçenekler: "Düello" / "Wordle" (ikinci story\'de "Bağlantı" / "Popüler Cevap").']
+    ]
+  };
+  var CAROUSEL_CAP = "50.000 kullanıcıya teşekkürler. 🎉\n2026'da birlikte neler yaptık? Bota karşı, düello, Wordle, Popüler Cevap, Bağlantı, Günün Turu ve Haftalık Lig, Yapay zekaya sor. Kaydır, hepsine bak.\nSon soru: 2026'da en çok hangi modu oynadın? Numarasını yorumlara yaz, yeni yılda da masadayız.\n\nİsim Şehir Online ücretsiz, link profilde 🔗\n\n#isimşehir #isimsehir #2026 #teşekkürler #50bin #kelimeoyunu #mobiloyun #wordle #yılınözeti";
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function copyText(text, btn) {
+    var done = function () { var o = btn.textContent; btn.textContent = 'Kopyalandı ✓'; setTimeout(function () { btn.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  }
+  function render(name, isVideo, captionIsCopy) {
+    var grid = document.querySelector('[data-grid="' + name + '"]');
+    D[name].forEach(function (r) {
+      var src = B + r[0];
+      var item = el('article', 'item');
+      var media;
+      if (isVideo) {
+        media = el('video');
+        media.controls = true; media.preload = 'metadata'; media.setAttribute('playsinline', '');
+        media.src = src;
+      } else {
+        media = el('img');
+        media.loading = 'lazy'; media.src = src; media.alt = r[1];
+      }
+      var meta = el('div', 'meta');
+      meta.appendChild(el('h3', '', r[1]));
+      if (r[2]) {
+        meta.appendChild(el('pre', 'cap', r[2]));
+        if (captionIsCopy) {
+          var cb = el('button', 'btn alt', 'Açıklamayı kopyala');
+          cb.type = 'button';
+          cb.addEventListener('click', function () { copyText(r[2], cb); });
+          meta.appendChild(cb);
+        }
+      }
+      var a = el('a', 'btn', 'İndir');
+      a.href = src; a.setAttribute('download', '');
+      meta.appendChild(a);
+      item.appendChild(media); item.appendChild(meta);
+      grid.appendChild(item);
+    });
+    grid.parentNode.querySelector('.count').textContent = D[name].length;
+  }
+  render('reels', true);
+  render('storyVideo', true);
+  render('post', false, true);
+  render('carousel', false);
+  render('story', false);
+
+  document.getElementById('carousel-cap').textContent = CAROUSEL_CAP;
+  var cbtn = document.getElementById('carousel-copy');
+  cbtn.addEventListener('click', function () { copyText(CAROUSEL_CAP, cbtn); });
+  var dl = document.getElementById('carousel-dl');
+  D.carousel.forEach(function (r) {
+    var a = el('a', 'btn', r[1] + ' indir');
+    a.href = B + r[0]; a.setAttribute('download', '');
+    dl.appendChild(a);
+  });
+  </script>
+</body>
+</html>
